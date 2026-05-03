@@ -2,7 +2,7 @@
 import type { DataTableColumns } from 'naive-ui'
 import { h, computed } from 'vue'
 import { NButton, NIcon } from 'naive-ui'
-import { Star } from '@vicons/material'
+import { StarFilled, StarBorderRound } from '@vicons/material'
 import type { House } from '~/models/house'
 import { getHouseType } from '~/tools'
 
@@ -48,7 +48,7 @@ const columns = computed<DataTableColumns<House>>(() => [
               {
                 style: isFavorite ? { color: '#f5222d' } : {},
               },
-              { default: () => h(Star) },
+              { default: () => h(isFavorite ? StarFilled : StarBorderRound) },
             ),
           },
         )

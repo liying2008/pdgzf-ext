@@ -10,7 +10,7 @@ import {
   MyLocationOutlined,
   LayersOutlined,
   SearchOutlined,
-  ReloadOutlined,
+  RefreshOutlined,
 } from '@vicons/material'
 import { useMessage, useLoadingBar } from 'naive-ui'
 import StarLocationModal from '../components/StarLocationModal.vue'
@@ -817,7 +817,7 @@ function handleSearch() {
           @click="refreshMap"
         >
           <template #icon>
-            <n-icon><ReloadOutlined /></n-icon>
+            <n-icon><RefreshOutlined /></n-icon>
           </template>
         </n-button>
         <n-button

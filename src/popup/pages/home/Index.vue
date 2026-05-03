@@ -2,10 +2,10 @@
 import { computed, ref, watch, onMounted, onUnmounted } from 'vue'
 import {
   LocalFireDepartmentFilled,
-  Refresh,
-  Star,
+  RefreshOutlined,
+  StarFilled,
   TuneFilled,
-  FilterList,
+  FilterListOutlined,
   AccessTimeFilled,
   AlarmOnFilled,
   AlarmOffFilled,
@@ -277,7 +277,7 @@ async function handleIntervalChange(value: number) {
             :value="favoriteCount"
           >
             <template #prefix>
-              <n-icon :component="Star" style="color: #f5222d" />
+              <n-icon :component="StarFilled" style="color: #f5222d" />
             </template>
           </n-statistic>
         </n-gi>
@@ -307,7 +307,7 @@ async function handleIntervalChange(value: number) {
                 @click="handleRefresh"
               >
                 <template #icon>
-                  <n-icon><Refresh /></n-icon>
+                  <n-icon><RefreshOutlined /></n-icon>
                 </template>
               </n-button>
             </template>
@@ -346,7 +346,7 @@ async function handleIntervalChange(value: number) {
             @click="toggleFilterPanel"
           >
             <template #icon>
-              <n-icon><FilterList /></n-icon>
+              <n-icon><FilterListOutlined /></n-icon>
             </template>
           </n-button>
           <n-button
