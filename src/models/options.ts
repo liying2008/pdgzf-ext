@@ -3,6 +3,49 @@ import { MapAuthCode } from './map-auth-code'
 import type { ProjectProperty } from './project-property'
 import type { MapLocation } from './map-location'
 
+export interface FavoriteHouse {
+  id: number
+  fullName: string
+  projectName: string
+  rent: number
+  area: string
+  typeName: number
+  addedAt: number
+}
+
+export interface FavoriteProject {
+  id: number
+  name: string
+  townshipName: string
+  addedAt: number
+}
+
+export interface QuickFilterConfig {
+  minRent: number | null
+  maxRent: number | null
+  minArea: number | null
+  maxArea: number | null
+  typeNames: number[]
+  townships: string[]
+  keywords: string
+  onlyFavorite: boolean
+  sortBy: 'rent' | 'area' | 'queueCount' | 'default'
+  sortOrder: 'asc' | 'desc'
+}
+
+export interface AutoRefreshConfig {
+  enabled: boolean
+  interval: number
+  lastRefreshTime: number
+}
+
+export interface UiConfig {
+  mapZoom: number
+  mapCenter: { lng: number; lat: number } | null
+  darkMode: boolean
+  compactView: boolean
+}
+
 export class Options {
   projectProperties: ProjectProperty[] = []
   mapAuthCode: Record<MapVendor, MapAuthCode> = {
@@ -11,6 +54,36 @@ export class Options {
   }
 
   starLocations: MapLocation[] = []
+
+  favoriteHouses: FavoriteHouse[] = []
+
+  favoriteProjects: FavoriteProject[] = []
+
+  quickFilterConfig: QuickFilterConfig = {
+    minRent: null,
+    maxRent: null,
+    minArea: null,
+    maxArea: null,
+    typeNames: [],
+    townships: [],
+    keywords: '',
+    onlyFavorite: false,
+    sortBy: 'default',
+    sortOrder: 'asc',
+  }
+
+  autoRefreshConfig: AutoRefreshConfig = {
+    enabled: false,
+    interval: 60000,
+    lastRefreshTime: 0,
+  }
+
+  uiConfig: UiConfig = {
+    mapZoom: 12,
+    mapCenter: null,
+    darkMode: false,
+    compactView: false,
+  }
 
   static default(): Options {
     return new Options()
@@ -38,6 +111,21 @@ export class Options {
     }
     if (options.starLocations === undefined || options.starLocations === null) {
       options.starLocations = refOptions.starLocations
+    }
+    if (options.favoriteHouses === undefined || options.favoriteHouses === null) {
+      options.favoriteHouses = refOptions.favoriteHouses
+    }
+    if (options.favoriteProjects === undefined || options.favoriteProjects === null) {
+      options.favoriteProjects = refOptions.favoriteProjects
+    }
+    if (options.quickFilterConfig === undefined || options.quickFilterConfig === null) {
+      options.quickFilterConfig = refOptions.quickFilterConfig
+    }
+    if (options.autoRefreshConfig === undefined || options.autoRefreshConfig === null) {
+      options.autoRefreshConfig = refOptions.autoRefreshConfig
+    }
+    if (options.uiConfig === undefined || options.uiConfig === null) {
+      options.uiConfig = refOptions.uiConfig
     }
     return options as Options
   }
